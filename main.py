@@ -1,13 +1,20 @@
 import pygame
 
+
+WIDTH = 1280
+HEIGHT = 720
+FPS = 60
+PLANET_RADIUS = 30
+
+
 pygame.init()
 
-width_of_window = int(input("width of window: "))
-height_of_window = int(input("height of window: "))
-
-screen = pygame.display.set_mode((1280, 720))
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+rect = screen.get_rect()
 clock = pygame.time.Clock()
 running = True
+
+pygame.display.set_caption("Gravity Simulator")
 
 
 while running:
@@ -17,15 +24,10 @@ while running:
 
     screen.fill("black")
 
-    pygame.display.set_caption("Grabity Simulator")
-
-    # rect = pygame.Surface.get_rect(center=(100, 100))
-
-    first_planet = pygame.draw.circle(screen, "white", (640, 360), 30)
-
+    first_planet = pygame.draw.circle(screen, "white", (rect.center[0], rect.center[1]), PLANET_RADIUS)
 
     pygame.display.flip()
 
-    clock.tick(60)
+    clock.tick(FPS)
 
 pygame.quit()
